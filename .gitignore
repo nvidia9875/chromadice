@@ -1,0 +1,59 @@
+# ── Dart / Flutter (workspace root) ───────────────────────────────
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+**/doc/api/
+
+# Per-package build artifacts
+**/.dart_tool/
+**/build/
+
+# Coverage
+coverage/
+**/coverage/
+*.lcov
+
+# ── IDE / Editor ──────────────────────────────────────────────────
+.idea/
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
+*.iml
+*.ipr
+*.iws
+.metadata
+
+# ── macOS ─────────────────────────────────────────────────────────
+.DS_Store
+**/.DS_Store
+
+# ── Secrets / signing (NEVER commit) ──────────────────────────────
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+**/key.properties
+**/*.env
+.env*
+!.env.example
+**/google-services.json
+**/GoogleService-Info.plist
+**/dart_define*.json
+!**/dart_define*.example.json
+
+# ── Generated code policy ─────────────────────────────────────────
+# NOTE: *.g.dart / *.freezed.dart are COMMITTED (CI verifies they are fresh).
+# Do not ignore them here. See docs/adr/0004-codegen-policy.md.
+
+# ── Flutter platform ephemeral (app/ has its own .gitignore too) ──
+**/Flutter/ephemeral/
+**/Pods/
+**/.symlinks/
+**/xcuserdata/
+**/Generated.xcconfig
+**/flutter_export_environment.sh

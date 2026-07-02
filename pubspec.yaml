@@ -1,0 +1,32 @@
+# Chromadice — workspace root (Dart pub workspace).
+#
+# Members resolve against a single shared lockfile so the pure-Dart engine,
+# the persistence layer, and the Flutter app stay version-consistent.
+# Run `flutter pub get` here to resolve the whole workspace.
+name: chromadice_workspace
+publish_to: none
+version: 0.0.0
+
+environment:
+  sdk: ^3.12.2
+
+workspace:
+  - app
+  - packages/chromadice_engine
+  - packages/chromadice_persistence
+dev_dependencies:
+  melos: ^8.0.0
+  very_good_analysis: ^10.3.0
+
+# Melos 8 reads its config from here; workspace members come from `workspace:`.
+melos:
+  scripts:
+    analyze:
+      description: Statically analyze every package (fatal infos).
+      run: dart analyze --fatal-infos
+    format:
+      description: Fail if any Dart file is not formatted.
+      run: dart format --set-exit-if-changed .
+    test:
+      description: Run tests in every package.
+      run: melos exec --order-dependents -- flutter test

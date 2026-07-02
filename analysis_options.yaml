@@ -1,0 +1,10 @@
+# Workspace-wide analyzer config. The pure-Dart packages (engine, persistence)
+# inherit this. The Flutter app has its own app/analysis_options.yaml that also
+# includes very_good_analysis.
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.mocks.dart"

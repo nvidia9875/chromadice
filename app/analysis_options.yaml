@@ -1,0 +1,9 @@
+# Chromadice app analyzer config — strict lints via very_good_analysis.
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.mocks.dart"
+    - "lib/generated_plugin_registrant.dart"

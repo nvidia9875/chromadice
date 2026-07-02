@@ -1,0 +1,20 @@
+name: chromadice_engine
+description: >-
+  Pure-Dart deterministic rule engine for Chromadice. Intentionally free of any
+  Flutter or persistence dependency so the game rules stay testable in isolation.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.12.2
+
+resolution: workspace
+
+# The engine stays free of Flutter and any runtime/business dependency. The one
+# exception is `meta` — annotations only (@immutable), no runtime code. A
+# boundary lint guards against Flutter/persistence imports in CI.
+dependencies:
+  meta: ^1.16.0
+
+dev_dependencies:
+  test: ^1.25.0

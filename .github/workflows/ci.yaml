@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze-test:
+    name: Analyze & test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.44.4
+          cache: true
+
+      - name: Resolve workspace
+        run: flutter pub get
+
+      - name: Verify formatting
+        run: dart format --set-exit-if-changed .
+
+      - name: Analyze (fatal infos)
+        run: dart analyze --fatal-infos
+
+      # When codegen is introduced, fail the build if committed output is stale.
+      # - name: Codegen freshness
+      #   run: |
+      #     dart run build_runner build --delete-conflicting-outputs
+      #     git diff --exit-code
+
+      - name: Engine tests (pure Dart + coverage)
+        working-directory: packages/chromadice_engine
+        run: dart test --coverage=coverage
+
+      - name: Persistence tests
+        working-directory: packages/chromadice_persistence
+        run: flutter test
+
+      - name: App tests
+        working-directory: app
+        run: flutter test
+
+  secrets-scan:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2

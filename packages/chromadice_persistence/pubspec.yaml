@@ -1,0 +1,24 @@
+name: chromadice_persistence
+description: >-
+  Persistence layer for Chromadice: repository interfaces plus in-memory and
+  shared_preferences-backed implementations. Works on all platforms including
+  web. (Drift is deferred — see docs/adr/0010.)
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.12.2
+
+resolution: workspace
+
+dependencies:
+  chromadice_engine:
+    path: ../chromadice_engine
+  flutter:
+    sdk: flutter
+  meta: ^1.16.0
+  shared_preferences: ^2.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
